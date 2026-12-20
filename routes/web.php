@@ -18,14 +18,12 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\AnnouncementController;
 
-// --- MIGRATION INTERCEPTOR ---
-// This will catch ALL routes and redirect them to the migration page
-Route::any('{any}', function () { return view('migration'); })->where('any', '.*');
+// --- MIGRATION INTERCEPTOR (DISABLED) ---
+// Route::any('{any}', function () { return view('migration'); })->where('any', '.*');
 
-if (false) { // DISABLE ALL OTHER ROUTES FOR MIGRATION
 // Public Root URL & Landing Page Routes (Managed by LandingController)
-Route::get('/', function () { return view('migration'); })->name('landing.home');
-Route::get('/landing', function () { return view('migration'); })->name('landing');
+Route::get('/', [LandingController::class, 'index'])->name('landing.home');
+Route::get('/landing', [LandingController::class, 'index'])->name('landing');
 
 // Secure File Serving Route (Bypasses Hostinger physical /storage 403 block)
 $fileServerHandler = function ($path) {
@@ -227,4 +225,3 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/settings/logs', [SettingController::class, 'logs'])->name('settings.logs');
     Route::get('/settings', [SettingController::class, 'profile']);
 });
-} // END MIGRATION DISABLE BLOCK
