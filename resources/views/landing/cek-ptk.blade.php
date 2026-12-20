@@ -65,15 +65,15 @@
                                 <i class="fas fa-user-check"></i>
                             </div>
                             <div>
-                                <h4 class="font-extrabold text-base text-gray-900">{{ $pegawai->nama }}</h4>
-                                <p class="text-xs font-medium text-gray-500">NIP: {{ $pegawai->nip ?? '-' }} • NIK: {{ $pegawai->nik ?? '-' }}</p>
+                                <h4 class="font-extrabold text-base text-gray-900">{{ $pegawai->nama_lengkap }}</h4>
+                                <p class="text-xs font-medium text-gray-500">NIP: {{ $pegawai->nip_nik ?? '-' }} • NIK: {{ $pegawai->nik ?? '-' }}</p>
                             </div>
                         </div>
-                        @if($pegawai->status_verifikasi === 'Disetujui')
+                        @if(in_array(strtoupper((string) $pegawai->status_verifikasi), ['DISETUJUI']))
                             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center gap-1.5">
                                 <i class="fas fa-check-circle text-xs"></i> DATA PTK TERVERIFIKASI
                             </span>
-                        @elseif($pegawai->status_verifikasi === 'Ditolak')
+                        @elseif(in_array(strtoupper((string) $pegawai->status_verifikasi), ['DITOLAK', 'REVISI']))
                             <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs flex items-center gap-1.5">
                                 <i class="fas fa-circle-xmark text-xs"></i> PERLU PERBAIKAN BERKAS
                             </span>
@@ -87,7 +87,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                         <div class="p-4 rounded-2xl bg-gray-50 space-y-1">
                             <span class="text-gray-400 font-medium">Satuan Pendidikan (Sekolah):</span>
-                            <p class="font-bold text-gray-800">{{ $pegawai->sekolah?->nama_sekolah ?? '-' }}</p>
+                            <p class="font-bold text-gray-800">{{ $pegawai->sekolahs->pluck('nama_sekolah')->implode(', ') ?: '-' }}</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-gray-50 space-y-1">
                             <span class="text-gray-400 font-medium">Status Kepegawaian (7 Kriteria):</span>

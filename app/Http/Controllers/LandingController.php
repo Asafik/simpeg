@@ -100,8 +100,9 @@ class LandingController extends Controller
 
         if (!empty($keyword)) {
             $pegawai = Pegawai::with('sekolahs')
-                ->where('nip', $keyword)
+                ->where('nip_nik', $keyword)
                 ->orWhere('nik', $keyword)
+                ->orWhere('nuptk', $keyword)
                 ->first();
         }
 
